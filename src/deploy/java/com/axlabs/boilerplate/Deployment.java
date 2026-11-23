@@ -6,10 +6,10 @@ import io.neow3j.contract.ContractManagement;
 import io.neow3j.contract.SmartContract;
 import io.neow3j.protocol.Neow3j;
 import io.neow3j.protocol.core.response.NeoApplicationLog;
-import io.neow3j.protocol.core.response.NeoSendRawTransaction;
 import io.neow3j.protocol.http.HttpService;
 import io.neow3j.transaction.AccountSigner;
 import io.neow3j.transaction.Transaction;
+import io.neow3j.transaction.TransactionSubmission;
 import io.neow3j.types.Hash160;
 import io.neow3j.types.Hash256;
 import io.neow3j.types.NeoVMStateType;
@@ -22,7 +22,7 @@ public class Deployment {
 
     private static final String ALICE_WIF = "KzrHihgvHGpF9urkSbrbRcgrxSuVhpDWkSfWvSg97pJ5YgbdHKCQ";
     private static final Account OWNER_ACCOUNT = Account.fromWIF(ALICE_WIF);
-    private static final String NODE = "http://localhost:50012";
+    private static final String NODE = "http://localhost:10332";
 
     public static void main(String[] args) throws Throwable {
         Neow3j neow3j = Neow3j.build(new HttpService(NODE));
@@ -38,12 +38,12 @@ public class Deployment {
                 .sign();
 
         // Send the transaction to the node
-        NeoSendRawTransaction response = transaction.send();
-        if (response.hasError()) {
-            throw new Exception("Sent transaction resulted in an error: " + response.getError().getMessage());
+        TransactionSubmission txSubmission = transaction.send();
+        if (txSubmission.hasError()) {
+            throw new Exception("Sent transaction resulted in an error: " + txSubmission.getError().getMessage());
         }
 
-        Hash256 txHash = response.getResult().getHash();
+        Hash256 txHash = txSubmission.getTxId();
         System.out.printf("Deployment transaction hash: '%s'\n", txHash);
         Await.waitUntilTransactionIsExecuted(txHash, neow3j);
 
