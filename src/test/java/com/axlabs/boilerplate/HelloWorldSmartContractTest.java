@@ -32,13 +32,13 @@ public class HelloWorldSmartContractTest {
     @Test
     public void invokeGetOwner() throws IOException {
         NeoInvokeFunction result = contract.callInvokeFunction(GET_OWNER);
-        assertEquals(result.getInvocationResult().getStack().get(0).getAddress(), OWNER_ADDRESS);
+        assertEquals(OWNER_ADDRESS, result.getInvocationResult().getStack().get(0).getAddress());
     }
 
     @Test
     public void invokeGetAString() throws IOException {
         NeoInvokeFunction result = contract.callInvokeFunction(GET_A_STRING);
-        assertEquals(result.getInvocationResult().getStack().get(0).getString(), "Hello World!");
+        assertEquals("Hello World!", result.getInvocationResult().getStack().get(0).getString());
     }
 
 }
