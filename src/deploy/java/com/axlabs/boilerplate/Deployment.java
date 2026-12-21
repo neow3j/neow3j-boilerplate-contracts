@@ -22,7 +22,7 @@ public class Deployment {
 
     private static final String ALICE_WIF = "KzrHihgvHGpF9urkSbrbRcgrxSuVhpDWkSfWvSg97pJ5YgbdHKCQ";
     private static final Account OWNER_ACCOUNT = Account.fromWIF(ALICE_WIF);
-    private static final String NODE = "http://localhost:10332";
+    private static final String NODE = "http://localhost:50012";
 
     public static void main(String[] args) throws Throwable {
         Neow3j neow3j = Neow3j.build(new HttpService(NODE));
